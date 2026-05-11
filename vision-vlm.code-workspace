@@ -1,0 +1,15 @@
+{
+    "folders": [
+        { "path": "." }
+    ],
+    "settings": {
+        "files.eol": "\n",
+        "editor.formatOnSave": true
+    },
+    "extensions": {
+        "recommendations": [
+            "ritwickdey.liveserver",
+            "ms-python.python"
+        ]
+    }
+}

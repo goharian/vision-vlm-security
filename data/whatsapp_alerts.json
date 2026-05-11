@@ -1,0 +1,44 @@
+{
+  "alerts": [
+    {
+      "id": "wa-001",
+      "area": "A",
+      "timestamp": "2026-05-11T08:14:00Z",
+      "source": "WhatsApp Group: Neighborhood Watch A",
+      "text": "אדם חשוד עם כיסוי ראש מסתובב ליד הכניסה הראשית",
+      "keywords": ["masked", "hooded", "suspicious", "רעול", "מסכה", "חשוד"],
+      "severity": "high",
+      "active": true
+    },
+    {
+      "id": "wa-002",
+      "area": "B",
+      "timestamp": "2026-05-11T08:22:00Z",
+      "source": "WhatsApp Group: Local Security B",
+      "text": "שמעו צעקות וקולות אלימים מהחניון",
+      "keywords": ["fight", "violence", "weapon", "מכה", "אלימות", "צעקות"],
+      "severity": "high",
+      "active": true
+    },
+    {
+      "id": "wa-003",
+      "area": "C",
+      "timestamp": "2026-05-11T07:55:00Z",
+      "source": "WhatsApp Group: Building C Tenants",
+      "text": "רכב לא מזוהה חונה ליד הגדר כבר חצי שעה",
+      "keywords": ["vehicle", "car", "unknown", "רכב", "חונה"],
+      "severity": "medium",
+      "active": true
+    },
+    {
+      "id": "wa-004",
+      "area": "D",
+      "timestamp": "2026-05-11T06:30:00Z",
+      "source": "WhatsApp Group: Area D",
+      "text": "התראה ישנה - הסתיים",
+      "keywords": ["package", "חבילה"],
+      "severity": "low",
+      "active": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Serve (Python)",
+            "type": "shell",
+            "command": "python",
+            "args": ["serve.py"],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "Ollama: serve",
+            "type": "shell",
+            "command": "ollama",
+            "args": ["serve"],
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "Ollama: pull qwen2.5vl:3b",
+            "type": "shell",
+            "command": "ollama",
+            "args": ["pull", "qwen2.5vl:3b"],
+            "problemMatcher": [],
+            "presentation": { "reveal": "always", "panel": "shared" }
+        }
+    ]
+}

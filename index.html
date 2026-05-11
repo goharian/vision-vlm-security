@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision VLM — Multi Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Vision VLM — Smart Security</h1>
+    <div id="connection-status" class="status disconnected">
+      <span class="dot"></span>
+      <span id="status-text">Checking Ollama...</span>
+    </div>
+  </header>
+
+  <main class="layout">
+   <div class="panels-grid">
+
+    <!-- ══ PANEL 0 ══ -->
+    <div class="panel" id="panel-0">
+      <div class="panel-left">
+        <div class="panel-name">📷 Webcam 1</div>
+        <nav class="mode-tabs">
+          <button class="tab active" data-panel="0" data-mode="webcam">Webcam</button>
+          <button class="tab"        data-panel="0" data-mode="file">File Upload</button>
+          <button class="tab"        data-panel="0" data-mode="url">Video URL</button>
+        </nav>
+        <div class="input-controls">
+          <div id="file-input-area-0" class="mode-input hidden"><input type="file" id="video-file-0" accept="video/*,image/*"></div>
+          <div id="url-input-area-0"  class="mode-input hidden"><input type="text" id="video-url-0" placeholder="Paste video URL..."><button id="load-url-btn-0">Load</button></div>
+        </div>
+        <div class="video-wrapper">
+          <video id="video-0" autoplay muted playsinline></video>
+          <canvas id="capture-canvas-0" class="hidden"></canvas>
+        </div>
+        <div class="controls">
+          <div class="prompt-row"><input type="text" id="prompt-input-0" value="Describe what you see in this image." placeholder="Enter your prompt..."></div>
+          <div class="settings-row">
+            <label>Interval: <span id="interval-value-0">3</span>s<input type="range" id="interval-slider-0" min="1" max="10" value="3"></label>
+            <div class="buttons"><button id="start-btn-0" disabled>Start</button><button id="stop-btn-0" disabled>Stop</button></div>
+          </div>
+        </div>
+        <div class="process-status" id="process-status-0"><span id="process-text-0">Idle</span></div>
+      </div>
+      <div class="panel-right">
+        <div class="history-header"><span>AI Responses</span><button class="clear-btn" id="clear-history-btn-0">Clear</button></div>
+        <div id="response-history-0" class="response-history"></div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL 1 ══ -->
+    <div class="panel" id="panel-1">
+      <div class="panel-left">
+        <div class="panel-name">🎥 Webcam 2</div>
+        <nav class="mode-tabs">
+          <button class="tab active" data-panel="1" data-mode="webcam">Webcam</button>
+          <button class="tab"        data-panel="1" data-mode="file">File Upload</button>
+          <button class="tab"        data-panel="1" data-mode="url">Video URL</button>
+        </nav>
+        <div class="input-controls">
+          <div id="file-input-area-1" class="mode-input hidden"><input type="file" id="video-file-1" accept="video/*,image/*"></div>
+          <div id="url-input-area-1"  class="mode-input hidden"><input type="text" id="video-url-1" placeholder="Paste video URL..."><button id="load-url-btn-1">Load</button></div>
+        </div>
+        <div class="video-wrapper">
+          <video id="video-1" autoplay muted playsinline></video>
+          <canvas id="capture-canvas-1" class="hidden"></canvas>
+        </div>
+        <div class="controls">
+          <div class="prompt-row"><input type="text" id="prompt-input-1" value="Describe what you see in this image." placeholder="Enter your prompt..."></div>
+          <div class="settings-row">
+            <label>Interval: <span id="interval-value-1">3</span>s<input type="range" id="interval-slider-1" min="1" max="10" value="3"></label>
+            <div class="buttons"><button id="start-btn-1" disabled>Start</button><button id="stop-btn-1" disabled>Stop</button></div>
+          </div>
+        </div>
+        <div class="process-status" id="process-status-1"><span id="process-text-1">Idle</span></div>
+      </div>
+      <div class="panel-right">
+        <div class="history-header"><span>AI Responses</span><button class="clear-btn" id="clear-history-btn-1">Clear</button></div>
+        <div id="response-history-1" class="response-history"></div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL 2 ══ -->
+    <div class="panel" id="panel-2">
+      <div class="panel-left">
+        <div class="panel-name">🖼️ File Upload 1</div>
+        <nav class="mode-tabs">
+          <button class="tab"        data-panel="2" data-mode="webcam">Webcam</button>
+          <button class="tab active" data-panel="2" data-mode="file">File Upload</button>
+          <button class="tab"        data-panel="2" data-mode="url">Video URL</button>
+        </nav>
+        <div class="input-controls">
+          <div id="file-input-area-2" class="mode-input"><input type="file" id="video-file-2" accept="video/*,image/*"></div>
+          <div id="url-input-area-2"  class="mode-input hidden"><input type="text" id="video-url-2" placeholder="Paste video URL..."><button id="load-url-btn-2">Load</button></div>
+        </div>
+        <div class="video-wrapper">
+          <video id="video-2" autoplay muted playsinline></video>
+          <canvas id="capture-canvas-2" class="hidden"></canvas>
+        </div>
+        <div class="controls">
+          <div class="prompt-row"><input type="text" id="prompt-input-2" value="Describe this image in detail." placeholder="Enter your prompt..."></div>
+          <div class="settings-row">
+            <label>Interval: <span id="interval-value-2">3</span>s<input type="range" id="interval-slider-2" min="1" max="10" value="3"></label>
+            <div class="buttons"><button id="start-btn-2" disabled>Start</button><button id="stop-btn-2" disabled>Stop</button></div>
+          </div>
+        </div>
+        <div class="process-status" id="process-status-2"><span id="process-text-2">Idle</span></div>
+      </div>
+      <div class="panel-right">
+        <div class="history-header"><span>AI Responses</span><button class="clear-btn" id="clear-history-btn-2">Clear</button></div>
+        <div id="response-history-2" class="response-history"></div>
+      </div>
+    </div>
+
+    <!-- ══ PANEL 3 ══ -->
+    <div class="panel" id="panel-3">
+      <div class="panel-left">
+        <div class="panel-name">📹 File Upload 2</div>
+        <nav class="mode-tabs">
+          <button class="tab"        data-panel="3" data-mode="webcam">Webcam</button>
+          <button class="tab active" data-panel="3" data-mode="file">File Upload</button>
+          <button class="tab"        data-panel="3" data-mode="url">Video URL</button>
+        </nav>
+        <div class="input-controls">
+          <div id="file-input-area-3" class="mode-input"><input type="file" id="video-file-3" accept="video/*,image/*"></div>
+          <div id="url-input-area-3"  class="mode-input hidden"><input type="text" id="video-url-3" placeholder="Paste video URL..."><button id="load-url-btn-3">Load</button></div>
+        </div>
+        <div class="video-wrapper">
+          <video id="video-3" autoplay muted playsinline></video>
+          <canvas id="capture-canvas-3" class="hidden"></canvas>
+        </div>
+        <div class="controls">
+          <div class="prompt-row"><input type="text" id="prompt-input-3" value="What is happening in this scene?" placeholder="Enter your prompt..."></div>
+          <div class="settings-row">
+            <label>Interval: <span id="interval-value-3">3</span>s<input type="range" id="interval-slider-3" min="1" max="10" value="3"></label>
+            <div class="buttons"><button id="start-btn-3" disabled>Start</button><button id="stop-btn-3" disabled>Stop</button></div>
+          </div>
+        </div>
+        <div class="process-status" id="process-status-3"><span id="process-text-3">Idle</span></div>
+      </div>
+      <div class="panel-right">
+        <div class="history-header"><span>AI Responses</span><button class="clear-btn" id="clear-history-btn-3">Clear</button></div>
+        <div id="response-history-3" class="response-history"></div>
+      </div>
+    </div>
+
+   </div>
+
+   <aside class="sidebar">
+     <section id="alert-banner" class="alert-banner">
+       <div class="alert-banner-head">
+         <span>🚨 Live Alerts</span>
+         <button id="clear-alerts-btn" class="clear-btn">Clear</button>
+       </div>
+       <div id="alert-list" class="alert-list"></div>
+     </section>
+
+     <section class="reports-section">
+       <div class="reports-head">📱 WhatsApp Field Reports</div>
+       <div id="reports-list" class="reports-list"></div>
+     </section>
+   </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

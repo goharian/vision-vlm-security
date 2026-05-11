@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Open app in Chrome",
+            "type": "chrome",
+            "request": "launch",
+            "url": "http://localhost:8000",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "Serve (Python)"
+        },
+        {
+            "name": "Python: serve.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/serve.py",
+            "console": "integratedTerminal"
+        }
+    ]
+}
